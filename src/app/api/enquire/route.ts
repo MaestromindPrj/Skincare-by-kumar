@@ -12,6 +12,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const {
+      enquiryType,
       productName,
       price,
       quantity,
@@ -21,13 +22,40 @@ export async function POST(request: Request) {
       estimatedTotal,
       customerName,
       customerPhone,
+      companyName,
+      contactName,
+      phone,
+      email,
+      occasion,
+      giftFormat,
+      quantityRange,
+      brandingOptions,
+      notes,
     } = body;
 
     const businessNumber = process.env.NEXT_PUBLIC_BUSINESS_WHATSAPP || "919952820016";
 
     let formattedMessage = "";
 
-    if (productName) {
+    if (enquiryType === "corporate") {
+      formattedMessage = [
+        "🏢 *AUTOMATED CORPORATE GIFTING ENQUIRY* 🏢",
+        "",
+        companyName ? `🏛️ *Organisation:* ${companyName}` : null,
+        contactName ? `👤 *Contact Person:* ${contactName}` : null,
+        phone ? `📞 *Phone / WhatsApp:* ${phone}` : null,
+        email ? `✉️ *Work Email:* ${email}` : null,
+        occasion ? `🎉 *Occasion:* ${occasion}` : null,
+        giftFormat ? `🎁 *Gift Box Format:* ${giftFormat}` : null,
+        quantityRange ? `📦 *Estimated Quantity:* ${quantityRange}` : null,
+        Array.isArray(brandingOptions) && brandingOptions.length > 0
+          ? `✨ *Customisation:* ${brandingOptions.join(", ")}`
+          : null,
+        notes ? `📝 *Notes:* ${notes}` : null,
+      ]
+        .filter(Boolean)
+        .join("\n");
+    } else if (productName) {
       formattedMessage = `
 🚨 *AUTOMATED PRODUCT ENQUIRY* 🚨
 

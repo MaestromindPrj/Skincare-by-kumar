@@ -68,6 +68,7 @@ export const Header: React.FC = () => {
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "Shop", href: "/shop" },
+    { name: "Corporate Gifting", href: "/corporate-gifting" },
     { name: "Our Story", href: "/our-story" },
   ];
 
@@ -79,12 +80,12 @@ export const Header: React.FC = () => {
           isVisible ? "translate-y-0" : "-translate-y-full"
         }`}
       >
-        <div className="w-full px-4 sm:px-10 lg:px-16 h-20 flex items-center justify-between md:grid md:grid-cols-3">
+        <div className="w-full px-4 sm:px-8 lg:px-14 h-20 flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
 
           {/* Left: Brand Logo */}
           <div className="flex items-center justify-start">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative h-12 w-40 sm:h-16 sm:w-60 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative h-12 w-40 sm:h-16 sm:w-56 lg:w-60 transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/logo.png"
                   alt="Skincare By Kumar Logo"
@@ -97,14 +98,14 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Center: Desktop Navigation */}
-          <nav className="hidden md:flex items-center justify-center gap-14">
+          <nav className="hidden md:flex items-center justify-center md:gap-6 lg:gap-10 xl:gap-12">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-base tracking-wide font-medium transition-colors relative py-1 ${isActive
+                  className={`text-sm lg:text-base tracking-wide font-medium transition-colors relative py-1 whitespace-nowrap ${isActive
                     ? "text-[#0F0F0F] font-semibold"
                     : "text-[#6B6B6B] hover:text-[#0F0F0F]"
                     }`}

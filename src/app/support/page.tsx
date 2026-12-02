@@ -237,18 +237,26 @@ function SupportContent() {
                 <div className="mt-4 p-6 rounded-xl bg-[#FAF8F5] border border-[rgba(15,15,15,0.08)] flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div>
                     <h3 className="font-serif text-lg font-bold text-[#111111]">
-                      Ready to experience better skincare?
+                      Looking for Corporate Gifting &amp; Bulk Orders?
                     </h3>
                     <p className="text-xs text-[#555555] mt-0.5">
-                      Explore our handcrafted artisanal soaps crafted for everyday skin health.
+                      Explore customised corporate boxes, company logo branding, and festive hampers for teams &amp; clients.
                     </p>
                   </div>
-                  <Link
-                    href="/shop"
-                    className="bg-[#181818] hover:bg-[#333333] text-white text-xs font-semibold uppercase tracking-wider py-3 px-6 rounded-md transition-all shrink-0"
-                  >
-                    Browse Soaps
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <Link
+                      href="/corporate-gifting"
+                      className="bg-[#181818] hover:bg-[#CB8C00] text-white text-xs font-semibold uppercase tracking-wider py-3 px-5 rounded-md transition-all"
+                    >
+                      Corporate Gifting
+                    </Link>
+                    <Link
+                      href="/shop"
+                      className="bg-white border border-gray-300 hover:bg-[#181818] hover:text-white text-[#111111] text-xs font-semibold uppercase tracking-wider py-3 px-5 rounded-md transition-all"
+                    >
+                      Browse Soaps
+                    </Link>
+                  </div>
                 </div>
               </div>
             )}

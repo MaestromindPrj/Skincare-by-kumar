@@ -15,6 +15,7 @@ import {
 import { PRODUCTS } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { CorporateGiftingSection } from "@/components/CorporateGiftingSection";
 
 export default function HomePage() {
   const featuredProducts = [
@@ -53,6 +54,10 @@ export default function HomePage() {
     {
       q: "How can I know which soap is right for me?",
       a: "Each product detail page lists specific skin focus tags and natural ingredients. You can also send us a message on WhatsApp and we will gladly recommend the ideal soap for your skin."
+    },
+    {
+      q: "Do you undertake corporate gifting and bulk orders?",
+      a: "Yes! We undertake bulk and customised corporate gifting orders for companies, employees, clients, and business associates — including Diwali, New Year, onboarding kits, and corporate events with company logo branding. Visit our Corporate Gifting page or enquire directly on WhatsApp for tailored quotations."
     }
   ];
 
@@ -378,6 +383,9 @@ export default function HomePage() {
           </div>
         </ScrollReveal>
       </section>
+
+      {/* CORPORATE GIFTING & BULK ORDERS SHOWCASE */}
+      <CorporateGiftingSection />
 
       {/* 
           TOP CATEGORIES SECTION 
