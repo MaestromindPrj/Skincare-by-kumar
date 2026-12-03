@@ -222,19 +222,32 @@ export default function HomePage() {
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2 w-full sm:w-auto">
-                <Link
-                  href="/shop"
-                  className="bg-[#181818] hover:bg-[#333333] active:bg-[#000000] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider min-h-[46px] px-8 py-3.5 rounded-md transition-all text-center flex items-center justify-center gap-2 group"
-                >
-                  <span>SEE ALL SOAPS</span>
-                </Link>
+              <div className="flex flex-col gap-3 pt-2 w-full sm:w-fit">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                  <Link
+                    href="/shop"
+                    className="bg-[#181818] hover:bg-[#333333] active:bg-[#000000] text-white text-xs sm:text-sm font-semibold uppercase tracking-wider min-h-[46px] px-8 py-3.5 rounded-md transition-all text-center flex items-center justify-center gap-2 whitespace-nowrap group"
+                  >
+                    <span>SEE ALL SOAPS</span>
+                  </Link>
+
+                  <Link
+                    href="/our-story"
+                    className="bg-white border border-gray-300 text-[#181818] hover:bg-[#181818] hover:text-white active:bg-gray-100 text-xs sm:text-sm font-semibold uppercase tracking-wider min-h-[46px] px-8 py-3.5 rounded-md transition-all text-center flex items-center justify-center whitespace-nowrap"
+                  >
+                    DISCOVER OUR STORY
+                  </Link>
+                </div>
 
                 <Link
-                  href="/our-story"
-                  className="bg-white border border-gray-300 text-[#181818] hover:bg-[#181818] hover:text-white active:bg-gray-100 text-xs sm:text-sm font-semibold uppercase tracking-wider min-h-[46px] px-8 py-3.5 rounded-md transition-all text-center flex items-center justify-center"
+                  href="/corporate-gifting"
+                  className="w-full bg-white hover:bg-[#181818] active:bg-[#000000] text-[#181818] hover:text-white border border-gray-300 hover:border-[#181818] text-xs sm:text-sm font-semibold uppercase tracking-wider min-h-[46px] px-6 py-3 rounded-md transition-all flex items-center justify-center sm:justify-between gap-2 sm:gap-3 group"
                 >
-                  DISCOVER OUR STORY
+                  <span>
+                    CORPORATE GIFTING
+                    <span className="hidden sm:inline"> &amp; BULK ORDERS</span>
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-current transition-transform group-hover:translate-x-0.5 shrink-0" />
                 </Link>
               </div>
 
@@ -344,6 +357,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* CORPORATE GIFTING & BULK ORDERS SHOWCASE */}
+      <CorporateGiftingSection />
+
       {/* A CURATED SELECTION (FEATURED PRODUCTS) */}
       <section className="py-20 bg-[#FAFAFA]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -383,9 +399,6 @@ export default function HomePage() {
           </div>
         </ScrollReveal>
       </section>
-
-      {/* CORPORATE GIFTING & BULK ORDERS SHOWCASE */}
-      <CorporateGiftingSection />
 
       {/* 
           TOP CATEGORIES SECTION 
@@ -550,11 +563,10 @@ export default function HomePage() {
 
               {/* Quote Content with Smooth Fade Animation */}
               <div
-                className={`flex-1 text-center min-h-[200px] sm:min-h-[180px] flex flex-col items-center justify-center transform-gpu will-change-[opacity,transform] transition-[opacity,transform] duration-300 ease-in-out ${
-                  isFading
+                className={`flex-1 text-center min-h-[200px] sm:min-h-[180px] flex flex-col items-center justify-center transform-gpu will-change-[opacity,transform] transition-[opacity,transform] duration-300 ease-in-out ${isFading
                     ? "opacity-0 translate-y-1"
                     : "opacity-100 translate-y-0"
-                }`}
+                  }`}
               >
                 <p className="font-serif italic text-lg sm:text-xl md:text-2xl lg:text-[28px] text-[#0F0F0F] leading-relaxed max-w-3xl mx-auto mb-6">
                   &ldquo;{testimonials[activeTestimonial].quote}&rdquo;
@@ -685,30 +697,27 @@ export default function HomePage() {
                     <span className="font-medium text-base sm:text-lg text-[#111111] group-hover:text-neutral-700 transition-colors">
                       {faq.q}
                     </span>
-                    
+
                     {/* Animated Plus to Minus Icon */}
                     <div
-                      className={`relative w-5 h-5 flex items-center justify-center shrink-0 transition-transform duration-300 ease-out ${
-                        isOpen ? "rotate-180 text-neutral-800" : "rotate-0 text-[#111111]"
-                      }`}
+                      className={`relative w-5 h-5 flex items-center justify-center shrink-0 transition-transform duration-300 ease-out ${isOpen ? "rotate-180 text-neutral-800" : "rotate-0 text-[#111111]"
+                        }`}
                       aria-hidden="true"
                     >
                       {/* Horizontal Bar */}
                       <span className="absolute w-4 h-[2px] bg-current rounded-full" />
                       {/* Vertical Bar (Rotates & fades out to transform + into -) */}
                       <span
-                        className={`absolute w-[2px] h-4 bg-current rounded-full transition-all duration-300 ease-out ${
-                          isOpen ? "rotate-90 opacity-0 scale-0" : "rotate-0 opacity-100 scale-100"
-                        }`}
+                        className={`absolute w-[2px] h-4 bg-current rounded-full transition-all duration-300 ease-out ${isOpen ? "rotate-90 opacity-0 scale-0" : "rotate-0 opacity-100 scale-100"
+                          }`}
                       />
                     </div>
                   </button>
 
                   {/* Smooth Sliding Answer */}
                   <div
-                    className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-in-out ${
-                      isOpen ? "grid-rows-[1fr] opacity-100 mt-4" : "grid-rows-[0fr] opacity-0 mt-0"
-                    }`}
+                    className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-in-out ${isOpen ? "grid-rows-[1fr] opacity-100 mt-4" : "grid-rows-[0fr] opacity-0 mt-0"
+                      }`}
                   >
                     <div className="overflow-hidden">
                       <p className="text-base sm:text-lg text-[#555555] leading-relaxed max-w-5xl pr-8 pb-1">
