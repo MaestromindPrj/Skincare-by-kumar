@@ -33,7 +33,7 @@ import {
 const CORPORATE_CURATED_IDS = [
   "zaap-men-special-soap",
   "kid-soap-extra-luxurious",
-  "teotema-rebuilding-hair-mask",
+  "caffe-latte-creamy-exfoliating-spa",
   "chandaan-gold-face-soap",
 ];
 
