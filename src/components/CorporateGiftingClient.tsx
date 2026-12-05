@@ -250,14 +250,14 @@ export const CorporateGiftingClient: React.FC = () => {
 
             {/* Right Visual Showcase */}
             <div className="lg:col-span-6 relative">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-[rgba(15,15,15,0.08)] bg-[#FAF8F5]">
+              <div className="relative aspect-[10/9] rounded-2xl overflow-hidden shadow-xl border border-[rgba(15,15,15,0.08)] bg-[#FAF8F5]">
                 <Image
-                  src="/corporate/corporate-hero-box.jpg"
-                  alt="Luxury rigid corporate gift box containing four handcrafted cold-processed soaps"
+                  src="/corporate/corporate-gift-hero.jpg"
+                  alt="Corporate leader presenting an open Skincare By Kumar luxury gift box containing three handcrafted soaps"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
             </div>
@@ -330,8 +330,101 @@ export const CorporateGiftingClient: React.FC = () => {
         </ScrollReveal>
       </section>
 
+      {/* GIFTING FOR EVERY CORPORATE OCCASION */}
+      <section className="py-20 bg-[#FAF8F5] border-b border-[rgba(15,15,15,0.06)]">
+        <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+            <span className="text-xs uppercase tracking-widest text-[#CB8C00] font-semibold block mb-1.5">
+              Tailored Presentations
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F0F0F]">
+              Crafted for Business &amp; Festive Moments
+            </h2>
+            <p className="text-sm sm:text-base text-[#555555] mt-3 leading-relaxed">
+              From formal client meetings and employee onboarding to vibrant festive celebrations, our gift boxes adapt effortlessly to every occasion.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+            {/* Executive & Client Gifting */}
+            <div className="group bg-white rounded-2xl border border-[rgba(15,15,15,0.08)] overflow-hidden flex flex-col justify-between hover-lift">
+              <div>
+                <div className="relative aspect-[10/9] overflow-hidden bg-[#FAF8F5]">
+                  <Image
+                    src="/corporate/corporate-executive-gift.jpg"
+                    alt="Executive presenting a sleek navy and gold Skincare By Kumar corporate gift box in an office"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-6 sm:p-7 flex flex-col gap-2.5">
+                  <span className="text-[11px] uppercase tracking-widest text-[#CB8C00] font-bold">
+                    Corporate &amp; Client Relations
+                  </span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F0F0F]">
+                    Executive &amp; Business Associate Gifting
+                  </h3>
+                  <p className="text-sm text-[#555555] leading-relaxed">
+                    Polished, understated gift boxes tailored for client appreciation, onboarding kits, conferences, and leadership milestones — customisable with your company branding and note card.
+                  </p>
+                </div>
+              </div>
+              <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
+                <button
+                  type="button"
+                  onClick={() =>
+                    scrollToEnquiry("Client & Business Associate Gifts")
+                  }
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0F0F0F] hover:text-[#CB8C00] transition-colors cursor-pointer"
+                >
+                  <span>Request Corporate Quote</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Festive & Occasion Gifting */}
+            <div className="group bg-white rounded-2xl border border-[rgba(15,15,15,0.08)] overflow-hidden flex flex-col justify-between hover-lift">
+              <div>
+                <div className="relative aspect-[10/9] overflow-hidden bg-[#FAF8F5]">
+                  <Image
+                    src="/corporate/corporate-festive-gift.jpg"
+                    alt="Business leader presenting a festive navy and gold embroidered corporate gift box for celebrations"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-6 sm:p-7 flex flex-col gap-2.5">
+                  <span className="text-[11px] uppercase tracking-widest text-[#CB8C00] font-bold">
+                    Festive &amp; Seasonal Hampers
+                  </span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#0F0F0F]">
+                    Diwali, New Year &amp; Celebrations
+                  </h3>
+                  <p className="text-sm text-[#555555] leading-relaxed">
+                    Celebrate festive milestones with curated botanical hampers designed for employees, partners, and teams — blending traditional Indian warmth with pure handcrafted skincare.
+                  </p>
+                </div>
+              </div>
+              <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-1">
+                <button
+                  type="button"
+                  onClick={() => scrollToEnquiry("Diwali & Festive Gifting")}
+                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#0F0F0F] hover:text-[#CB8C00] transition-colors cursor-pointer"
+                >
+                  <span>Enquire for Festive Orders</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+      </section>
+
       {/* PRODUCTS FOR CORPORATE GIFTING */}
-      <section className="py-20 bg-[#FAFAFA] border-b border-[rgba(15,15,15,0.06)]">
+      <section className="py-20 bg-white border-b border-[rgba(15,15,15,0.06)]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12">
             <div>
@@ -355,14 +448,18 @@ export const CorporateGiftingClient: React.FC = () => {
             {CORPORATE_CURATED_IDS.map((id) => PRODUCTS.find((p) => p.id === id))
               .filter((p): p is Product => Boolean(p))
               .map((product) => (
-                <ProductCard key={product.id} product={product} />
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  hidePriceAndWeight
+                />
               ))}
           </div>
         </ScrollReveal>
       </section>
 
       {/* HOW BULK ORDERING WORKS */}
-      <section className="py-20 bg-white border-b border-[rgba(15,15,15,0.06)]">
+      <section className="py-20 bg-[#F9F8F6] border-b border-[rgba(15,15,15,0.06)]">
         <ScrollReveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs uppercase tracking-widest text-[#CB8C00] font-semibold block mb-1.5">

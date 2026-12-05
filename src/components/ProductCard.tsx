@@ -9,9 +9,13 @@ import { SoapPlaceholderImage } from "@/components/SoapPlaceholderImage";
 
 interface ProductCardProps {
   product: Product;
+  hidePriceAndWeight?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({
+  product,
+  hidePriceAndWeight = false,
+}) => {
   const { addToWishlist, removeFromWishlist, isInWishlist, generateWhatsAppLink, sendAutomatedEnquiry } = useWishlist();
   const wishlisted = isInWishlist(product.id);
 
@@ -60,23 +64,25 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </p>
 
           {/* Pricing & Weight Badge */}
-          <div className="flex items-center justify-between gap-2 mt-1">
-            <div className="flex items-baseline gap-2">
-              <span className="text-base sm:text-lg font-bold text-[#0F0F0F]">
-                ₹{product.price}
-              </span>
-              {product.originalPrice > product.price && (
-                <span className="text-xs sm:text-sm text-[#A9A5A5] line-through">
-                  ₹{product.originalPrice}
+          {!hidePriceAndWeight && (
+            <div className="flex items-center justify-between gap-2 mt-1">
+              <div className="flex items-baseline gap-2">
+                <span className="text-base sm:text-lg font-bold text-[#0F0F0F]">
+                  ₹{product.price}
+                </span>
+                {product.originalPrice > product.price && (
+                  <span className="text-xs sm:text-sm text-[#A9A5A5] line-through">
+                    ₹{product.originalPrice}
+                  </span>
+                )}
+              </div>
+              {product.weight && (
+                <span className="text-[11px] font-semibold text-[#6B6B6B] bg-[#FAF8F5] px-2.5 py-1 rounded border border-[rgba(15,15,15,0.08)]">
+                  {product.weight}
                 </span>
               )}
             </div>
-            {product.weight && (
-              <span className="text-[11px] font-semibold text-[#6B6B6B] bg-[#FAF8F5] px-2.5 py-1 rounded border border-[rgba(15,15,15,0.08)]">
-                {product.weight}
-              </span>
-            )}
-          </div>
+          )}
         </div>
       </div>
 

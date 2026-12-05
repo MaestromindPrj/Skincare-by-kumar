@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Corporate Gifting & Bulk Orders | Skincare By Kumar",
     description:
       "Handcrafted cold-processed soap gift boxes and customised corporate hampers with company logo branding for Diwali, New Year, onboarding, and business appreciation.",
-    images: ["/corporate/corporate-hero-box.jpg"],
+    images: ["/corporate/corporate-gift-hero.jpg"],
   },
 };
 
