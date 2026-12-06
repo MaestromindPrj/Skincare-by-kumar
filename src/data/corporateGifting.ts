@@ -1,7 +1,7 @@
 export const CORPORATE_WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_BUSINESS_WHATSAPP || "919952820016";
 
-export const CORPORATE_EMAIL = "support@skincarebykumar.com";
+export const CORPORATE_EMAIL = "skincare@kumarglobal.in";
 
 export interface CorporatePillar {
   id: string;
