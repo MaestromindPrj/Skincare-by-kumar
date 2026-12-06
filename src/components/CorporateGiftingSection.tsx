@@ -83,13 +83,13 @@ export const CorporateGiftingSection: React.FC = () => {
 
           {/* Right Hero Showcase Image */}
           <div className="lg:col-span-6 relative">
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg border border-[rgba(15,15,15,0.08)] bg-[#FAF8F5]">
+            <div className="relative aspect-[10/9] rounded-2xl overflow-hidden shadow-lg border border-[rgba(15,15,15,0.08)] bg-[#FAF8F5]">
               <Image
-                src="/corporate/corporate-hero-box.jpg"
-                alt="Skincare By Kumar Corporate Gift Box Collection"
+                src="/corporate/corporate-gift-hero.jpg"
+                alt="Corporate leader presenting an open Skincare By Kumar luxury gift box containing three handcrafted soaps"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
           </div>
