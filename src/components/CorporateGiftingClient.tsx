@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ProductCard } from "@/components/ProductCard";
+import { CorporateAutoplayVideo } from "@/components/CorporateAutoplayVideo";
 import { PRODUCTS, Product } from "@/data/products";
 import {
   BRANDING_OPTIONS,
@@ -320,12 +321,15 @@ export const CorporateGiftingClient: React.FC = () => {
             </p>
           </div>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="relative aspect-[16/10] w-full bg-[#F4F0E6] border border-[rgba(15,15,15,0.08)] rounded-lg flex items-end justify-center pb-5 overflow-hidden">
-              <span className="text-[11px] sm:text-xs uppercase tracking-widest text-[#555555] font-medium select-none">
-                VIDEO
-              </span>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 max-w-3xl mx-auto">
+            <CorporateAutoplayVideo
+              src="/videos/skincarebykumar-brand-video.mp4"
+              ariaLabel="Skincare By Kumar Brand and Corporate Gifting Video"
+            />
+            <CorporateAutoplayVideo
+              src="/videos/calendula-craft-video.mp4"
+              ariaLabel="Skincare By Kumar Craftsmanship Video"
+            />
           </div>
         </ScrollReveal>
       </section>
