@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Maximize2, X } from "lucide-react";
 
@@ -26,19 +26,46 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
   const modalVideoRef = useRef<WebkitHTMLVideoElement | null>(null);
   const isFullscreenRef = useRef(false);
   const isModalOpenRef = useRef(false);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Ensure silent autoplay starts immediately on page load
-  useEffect(() => {
+  const resumeSilentLoop = useCallback(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || isFullscreenRef.current || isModalOpenRef.current) return;
 
     video.defaultMuted = true;
     video.muted = true;
     video.play().catch(() => {});
+
+    if (resumeTimerRef.current) {
+      clearTimeout(resumeTimerRef.current);
+    }
+    resumeTimerRef.current = setTimeout(() => {
+      const current = videoRef.current;
+      if (
+        current &&
+        !isFullscreenRef.current &&
+        !isModalOpenRef.current &&
+        current.paused
+      ) {
+        current.muted = true;
+        current.play().catch(() => {});
+      }
+    }, 120);
   }, []);
+
+  // Ensure silent autoplay starts immediately on page load
+  useEffect(() => {
+    resumeSilentLoop();
+
+    return () => {
+      if (resumeTimerRef.current) {
+        clearTimeout(resumeTimerRef.current);
+      }
+    };
+  }, [resumeSilentLoop]);
 
   // Track native fullscreen & iOS Safari fullscreen transitions
   useEffect(() => {
@@ -58,8 +85,7 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
         video.volume = 1;
         video.play().catch(() => {});
       } else if (!isModalOpenRef.current) {
-        video.muted = true;
-        video.play().catch(() => {});
+        resumeSilentLoop();
       }
     };
 
@@ -74,8 +100,7 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
     const handleWebkitEndFullscreen = () => {
       isFullscreenRef.current = false;
       setIsFullscreen(false);
-      video.muted = true;
-      video.play().catch(() => {});
+      resumeSilentLoop();
     };
 
     document.addEventListener("fullscreenchange", handleFullscreenChange);
@@ -98,7 +123,7 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
         handleWebkitEndFullscreen
       );
     };
-  }, []);
+  }, [resumeSilentLoop]);
 
   // Lock body scroll & close modal on Escape when fallback modal is active
   useEffect(() => {
@@ -119,6 +144,7 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        isModalOpenRef.current = false;
         setIsModalOpen(false);
       }
     };
@@ -127,12 +153,10 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
-      if (inlineVideo) {
-        inlineVideo.muted = true;
-        inlineVideo.play().catch(() => {});
-      }
+      isModalOpenRef.current = false;
+      resumeSilentLoop();
     };
-  }, [isModalOpen]);
+  }, [isModalOpen, resumeSilentLoop]);
 
   const handleVolumeChange = () => {
     const video = videoRef.current;
@@ -146,8 +170,13 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
     const video = videoRef.current;
     if (!video) return;
     if (!isFullscreenRef.current && !isModalOpenRef.current && video.paused) {
-      video.muted = true;
-      video.play().catch(() => {});
+      resumeSilentLoop();
+    }
+  };
+
+  const handlePause = () => {
+    if (!isFullscreenRef.current && !isModalOpenRef.current) {
+      resumeSilentLoop();
     }
   };
 
@@ -193,11 +222,7 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
   const closeModal = () => {
     isModalOpenRef.current = false;
     setIsModalOpen(false);
-    const inlineVideo = videoRef.current;
-    if (inlineVideo) {
-      inlineVideo.muted = true;
-      inlineVideo.play().catch(() => {});
-    }
+    resumeSilentLoop();
   };
 
   return (
@@ -224,7 +249,11 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
           playsInline
           preload="auto"
           controls={isFullscreen}
+          controlsList="nodownload"
+          disablePictureInPicture
+          onContextMenu={(e) => e.preventDefault()}
           onCanPlay={handleCanPlay}
+          onPause={handlePause}
           onVolumeChange={handleVolumeChange}
           aria-label={ariaLabel}
           className={`w-full h-full ${
@@ -268,6 +297,9 @@ export const CorporateAutoplayVideo: React.FC<CorporateAutoplayVideoProps> = ({
                 autoPlay
                 loop
                 controls
+                controlsList="nodownload"
+                disablePictureInPicture
+                onContextMenu={(e) => e.preventDefault()}
                 playsInline
                 aria-label={ariaLabel}
                 className="w-full h-full object-contain"
